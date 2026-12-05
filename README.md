@@ -6,6 +6,7 @@
 [![build Lig-EN](https://github.com/stephanedenis/lig-en/actions/workflows/build.yml/badge.svg)](https://github.com/stephanedenis/lig-en/actions/workflows/build.yml)
 [![build Lig-ZH](https://github.com/stephanedenis/lig-zh/actions/workflows/build.yml/badge.svg)](https://github.com/stephanedenis/lig-zh/actions/workflows/build.yml)
 [![docs](https://img.shields.io/badge/docs-fr%20%7C%20en%20%7C%20zh-8f3125)](docs/inventaire.md)
+[![site](https://img.shields.io/badge/site-fonofonts.github.io-1f4d6b)](https://stephanedenis.github.io/fonofonts/)
 
 Les fontes **Lig** rendent visible le lien entre l'écriture et le son sans
 jamais toucher au texte : on copie, on cherche, on lit comme avant. Chaque
@@ -33,6 +34,14 @@ Le tableau ci-dessus résume ; [`docs/inventaire.md`](docs/inventaire.md) donne
 les vingt-huit graphèmes du français, les vingt-huit suites de l'anglais, le
 schéma de lecture du chinois et les divergences assumées entre les trois
 fontes.
+
+## Le site
+
+Le site de la famille est à <https://stephanedenis.github.io/fonofonts/>. Il
+renvoie aux trois sites enfants — <https://stephanedenis.github.io/lig-fr/>,
+<https://stephanedenis.github.io/lig-en/>, <https://stephanedenis.github.io/lig-zh/> —
+et chacun d'eux ramène ici par son pied de page. Le site reprend le tableau
+fr | en | zh ci-dessus, avec les mêmes chiffres.
 
 ## Cloner
 
@@ -64,6 +73,7 @@ contenu sur les épingles, `make remote` les avance vers la tête de l'amont.
 ```
 fonofonts/
 ├── README.md          le tableau fr | en | zh
+├── index.html         le site de la famille (GitHub Pages)
 ├── docs/
 │   └── inventaire.md  inventaire phonétique détaillé (fr / en / zh)
 ├── lig-fr/            submodule — 3 fontes, 28 graphèmes
