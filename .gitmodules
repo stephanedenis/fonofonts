@@ -1,0 +1,9 @@
+[submodule "lig-fr"]
+	path = lig-fr
+	url = https://github.com/stephanedenis/lig-fr.git
+[submodule "lig-en"]
+	path = lig-en
+	url = https://github.com/stephanedenis/lig-en.git
+[submodule "lig-zh"]
+	path = lig-zh
+	url = https://github.com/stephanedenis/lig-zh.git

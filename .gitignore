@@ -1,0 +1,10 @@
+# Système
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# Python et Node, si un outil est lancé depuis ce dépôt
+.venv/
+__pycache__/
+node_modules/
