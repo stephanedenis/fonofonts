@@ -1,6 +1,11 @@
 # Fonofonts
 
-**Une police, un son — trois langues, un seul dépôt.**
+**Une fonte, un son — trois langues, un seul dépôt.**
+
+[![build Lig-FR](https://github.com/stephanedenis/lig-fr/actions/workflows/build.yml/badge.svg)](https://github.com/stephanedenis/lig-fr/actions/workflows/build.yml)
+[![build Lig-EN](https://github.com/stephanedenis/lig-en/actions/workflows/build.yml/badge.svg)](https://github.com/stephanedenis/lig-en/actions/workflows/build.yml)
+[![build Lig-ZH](https://github.com/stephanedenis/lig-zh/actions/workflows/build.yml/badge.svg)](https://github.com/stephanedenis/lig-zh/actions/workflows/build.yml)
+[![docs](https://img.shields.io/badge/docs-fr%20%7C%20en%20%7C%20zh-8f3125)](docs/inventaire.md)
 
 Les fontes **Lig** rendent visible le lien entre l'écriture et le son sans
 jamais toucher au texte : on copie, on cherche, on lit comme avant. Chaque
@@ -9,20 +14,18 @@ et tient la documentation de base de la famille — l'inventaire des unités
 phonétiques de chaque fonte, ce qu'elle annote, ce qu'elle couvre et ce qu'elle
 laisse volontairement de côté.
 
-| | **FR — [Lig-FR](https://github.com/stephanedenis/lig-fr)** | **EN — [Lig-EN](https://github.com/stephanedenis/lig-en)** | **ZH — [Lig-ZH](https://github.com/stephanedenis/lig-zh)** |
-|---|---|---|---|
-| **Accroche** | *Un symbole, un son.* | *One symbol, one sound.* | *Read Chinese, with its sound.* |
-| **Principe** | Vingt-huit graphèmes qui notent un son simple sont soudés en un glyphe unique par la fonction `liga`. Les lettres restent reconnaissables : la graphie se resserre, le texte ne change pas. | Même principe pour l'anglais : vingt-huit suites de lettres fusionnées en un glyphe par `liga`. Une seconde couche, `ss09`, rend aussi les lettres historiques effacées par la typographie. | Chaque caractère couvert est remplacé par un glyphe composite : le caractère, puis un code **pinyin + chiffre de ton + lettre d'homophone** sous la ligne de base. |
-| **Unité annotée** | graphème → phonème | graphème → phonème | caractère → lecture |
-| **Inventaire** | 28 graphèmes pour 14 phonèmes : `/f ʃ ɲ k o ɛ e ø u wa ɑ̃ ɛ̃ ɔ̃ œ̃/` | 28 suites pour une vingtaine de phonèmes : `/θ ð ʃ tʃ f w k ŋ kw iː uː aʊ ɔɪ eɪ oʊ ɔː juː aɪ ʒ/` | 2 632 caractères, 2 848 codes de lecture, 1 133 groupes d'homophones (le plus grand : 19 membres, `shi4`) |
-| **Couches OpenType** | `liga`, plus `clig` et `calt` pour les règles contextuelles | `liga` et `ss09` (couche historique : þ, ȝ, ƿ, ſ) | `liga` et `calt` (382 substitutions de polyphonie sur 368 mots) |
-| **Fichiers livrés** | 3 fontes : **Lig-FR** (soudée), **Lig-FR Pile** (empilée), **Lig-FR Superposé** (transcription API au-dessus des lettres) | 1 fonte : **Lig-EN** | 2 fontes : **Lig-ZH** (annotée), **Lig-ZH Plain** (sans annotation) |
-| **Couverture** | 28 ligatures ; exceptions assumées : `ch` dur (*chrétien*), `gn` en hiatus (*stagner*), `et`/`ez`/`es` contextuels (*jouet*, *chantez*, *les*) | 28 ligatures ; l'anglais reste irrégulier (`ea` de *read*/*bread*, `ou` de *out*/*you*) : la ligature est orthographique, pas une transcription | HSK 1–6 : 5 000 mots, 5 540 glyphes annotés ; hors liste, seule la lecture par défaut du caractère s'affiche |
-| **Démo** | <https://stephanedenis.github.io/lig-fr/> | <https://stephanedenis.github.io/lig-en/> | <https://stephanedenis.github.io/lig-zh/> |
-| **Tests navigateur** | <https://stephanedenis.github.io/lig-fr/test.html> | <https://stephanedenis.github.io/lig-en/test.html> | <https://stephanedenis.github.io/lig-zh/test.html> |
-| **Licences** | code MIT · fonte OFL 1.1 (dérivée d'Inter) | code MIT · fonte OFL 1.1 (dérivée d'Inter) | code MIT · données CC BY-SA 4.0 · fonte OFL 1.1 (dérivée de Noto Sans SC) |
-| **Version** | 0.10 | 0.2 | 0.1.1 |
-| **Doc de référence** | [README](lig-fr/README.md) · [phonologie](lig-fr/docs/phonologie.md) | [README](lig-en/README.md) · [couche historique](lig-en/docs/historical.md) | [README](lig-zh/README.md) · [NOTICE](lig-zh/NOTICE.md) |
+Le nom dit le programme : *fono-* (le son) et *fonts* (les fontes).
+
+| [**FR — Lig-FR**](https://github.com/stephanedenis/lig-fr) | [**EN — Lig-EN**](https://github.com/stephanedenis/lig-en) | [**ZH — Lig-ZH**](https://github.com/stephanedenis/lig-zh) |
+|---|---|---|
+| *Un symbole, un son.* Trois fontes : les vingt-huit graphèmes qui notent un son simple sont soudés en un glyphe unique, et la fonte Superposé ajoute la transcription API au-dessus des lettres. | *One symbol, one sound.* Une fonte : vingt-huit suites de lettres fusionnées en un glyphe, plus une couche de lettres historiques que la typographie limitée avait effacées. | *Read Chinese, with its sound.* Deux fontes : chaque caractère couvert reçoit, sous la ligne de base, son pinyin, son ton et sa lettre d'homophone. |
+| **Principe.** `liga` soude les graphèmes ; `clig` et `calt` tranchent les cas contextuels. Les lettres restent reconnaissables : la graphie se resserre, le texte ne change pas. | **Principe.** `liga` fusionne les suites de lettres ; `ss09` rend en plus þ, ȝ, ƿ, ſ. La ligature est orthographique : elle groupe les lettres, elle ne transcrit pas le phonème. | **Principe.** `liga` compose le caractère et son annotation ; `calt` choisit la lecture du mot quand elle diffère de celle du caractère isolé. |
+| **Inventaire.** 28 graphèmes pour 14 phonèmes — `/f ʃ ɲ k o ɛ e ø u wa ɑ̃ ɛ̃ ɔ̃ œ̃/`. | **Inventaire.** 28 suites pour une vingtaine de phonèmes — `/θ ð ʃ tʃ f w k ŋ kw iː uː aʊ ɔɪ eɪ oʊ ɔː juː aɪ ʒ/`. | **Inventaire.** 2 632 caractères, 2 848 codes de lecture, 1 133 groupes d'homophones ; le plus large, `shi4`, compte 19 membres. |
+| **Couverture.** 28 ligatures, exceptions assumées : `ch` dur (*chrétien*), `gn` en hiatus (*stagner*), `et`/`ez`/`es` contextuels (*jouet*, *chantez*, *les*). | **Couverture.** 28 ligatures ; l'anglais reste irrégulier (`ea` de *read* et *bread*, `ou` de *out* et *you*) : la fonte ne tranche pas. | **Couverture.** HSK 1–6 : 5 000 mots, 5 540 glyphes annotés ; hors liste, seule la lecture par défaut du caractère s'affiche. |
+| **Fichiers.** Trois fontes : Lig-FR (soudée), Lig-FR Pile (empilée), Lig-FR Superposé (transcription API par-dessus). | **Fichiers.** Une fonte : Lig-EN. | **Fichiers.** Deux fontes : Lig-ZH (annotée) et Lig-ZH Plain (sans annotation). |
+| **Démo.** <https://stephanedenis.github.io/lig-fr/> · [tests navigateur](https://stephanedenis.github.io/lig-fr/test.html) | **Démo.** <https://stephanedenis.github.io/lig-en/> · [tests navigateur](https://stephanedenis.github.io/lig-en/test.html) | **Démo.** <https://stephanedenis.github.io/lig-zh/> · [tests navigateur](https://stephanedenis.github.io/lig-zh/test.html) |
+| **Licences.** Code MIT · fonte OFL 1.1, dérivée d'Inter. | **Licences.** Code MIT · fonte OFL 1.1, dérivée d'Inter. | **Licences.** Code MIT · données CC BY-SA 4.0 · fonte OFL 1.1, dérivée de Noto Sans SC. |
+| **État.** Version 0.10 · [doc](lig-fr/README.md) · [phonologie](lig-fr/docs/phonologie.md) | **État.** Version 0.2 · [doc](lig-en/README.md) · [couche historique](lig-en/docs/historical.md) | **État.** Version 0.1.1 · [doc](lig-zh/README.md) · [NOTICE](lig-zh/NOTICE.md) |
 
 ## L'inventaire complet
 
@@ -53,26 +56,39 @@ git submodule update --remote --merge
 git add lig-fr lig-en lig-zh && git commit -m "Submodules — avance des trois fontes"
 ```
 
-`make status` résume l'état des trois submodules, `make update` les met à jour
-sans changer les épingles.
+`make status` résume l'état des trois submodules, `make init` réaligne leur
+contenu sur les épingles, `make remote` les avance vers la tête de l'amont.
 
 ## Structure
 
 ```
 fonofonts/
-├── README.md          ce tableau de correspondance
+├── README.md          le tableau fr | en | zh
 ├── docs/
 │   └── inventaire.md  inventaire phonétique détaillé (fr / en / zh)
 ├── lig-fr/            submodule — 3 fontes, 28 graphèmes
 ├── lig-en/            submodule — 1 fonte, 28 suites + couche historique
 ├── lig-zh/            submodule — 2 fontes, 2 632 caractères annotés
-├── Makefile           init / update / status
+├── Makefile           init / pull / status / remote
 └── LICENSE            MIT (le code de ce dépôt)
 ```
 
 Chaque submodule contient son propre `dist/`, ses démos GitHub Pages, ses tests
 et son `README.md` : la source de vérité reste le dépôt de la langue. Ce dépôt-ci
 n'en retient que le contrat commun.
+
+## Ajouter une langue
+
+Le contrat est le même pour toute nouvelle langue : un dépôt `lig-xx`, une
+fonte qui ne change que le rendu, et une colonne de plus dans le tableau.
+
+```bash
+git submodule add https://github.com/stephanedenis/lig-xx.git lig-xx
+git commit -m "Submodules — lig-xx rejoint la famille"
+```
+
+Reste à remplir sa colonne ici (principe, inventaire, couverture, licences) et
+sa section dans [`docs/inventaire.md`](docs/inventaire.md).
 
 ## Parti pris
 
