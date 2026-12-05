@@ -1,81 +1,38 @@
 # Fonofonts
 
-**Une fonte, un son — trois langues, un seul dépôt.**
-
 [![build Lig-FR](https://github.com/stephanedenis/lig-fr/actions/workflows/build.yml/badge.svg)](https://github.com/stephanedenis/lig-fr/actions/workflows/build.yml)
 [![build Lig-EN](https://github.com/stephanedenis/lig-en/actions/workflows/build.yml/badge.svg)](https://github.com/stephanedenis/lig-en/actions/workflows/build.yml)
 [![build Lig-ZH](https://github.com/stephanedenis/lig-zh/actions/workflows/build.yml/badge.svg)](https://github.com/stephanedenis/lig-zh/actions/workflows/build.yml)
-[![docs](https://img.shields.io/badge/docs-fr%20%7C%20en%20%7C%20zh-8f3125)](docs/inventaire.md)
 [![site](https://img.shields.io/badge/site-fonofonts.github.io-1f4d6b)](https://stephanedenis.github.io/fonofonts/)
 
-Les fontes **Lig** rendent visible le lien entre l'écriture et le son sans
-jamais toucher au texte : on copie, on cherche, on lit comme avant. Chaque
-langue garde son dépôt de travail ; **Fonofonts** les réunit ici en submodules
-et tient la documentation de base de la famille — l'inventaire des unités
-phonétiques de chaque fonte, ce qu'elle annote, ce qu'elle couvre et ce qu'elle
-laisse volontairement de côté.
-
-Le nom dit le programme : *fono-* (le son) et *fonts* (les fontes).
-
-| [**FR — Lig-FR**](https://github.com/stephanedenis/lig-fr) | [**EN — Lig-EN**](https://github.com/stephanedenis/lig-en) | [**ZH — Lig-ZH**](https://github.com/stephanedenis/lig-zh) |
+| **fr** | **en** | **zh** |
 |---|---|---|
-| *Un symbole, un son.* Trois fontes : les vingt-huit graphèmes qui notent un son simple sont soudés en un glyphe unique, et la fonte Superposé ajoute la transcription API au-dessus des lettres. | *One symbol, one sound.* Une fonte : vingt-huit suites de lettres fusionnées en un glyphe, plus une couche de lettres historiques que la typographie limitée avait effacées. | *Read Chinese, with its sound.* Deux fontes : chaque caractère couvert reçoit, sous la ligne de base, son pinyin, son ton et sa lettre d'homophone. |
-| **Principe.** `liga` soude les graphèmes ; `clig` et `calt` tranchent les cas contextuels. Les lettres restent reconnaissables : la graphie se resserre, le texte ne change pas. | **Principe.** `liga` fusionne les suites de lettres ; `ss09` rend en plus þ, ȝ, ƿ, ſ. La ligature est orthographique : elle groupe les lettres, elle ne transcrit pas le phonème. | **Principe.** `liga` compose le caractère et son annotation ; `calt` choisit la lecture du mot quand elle diffère de celle du caractère isolé. |
-| **Inventaire.** 28 graphèmes pour 14 phonèmes — `/f ʃ ɲ k o ɛ e ø u wa ɑ̃ ɛ̃ ɔ̃ œ̃/`. | **Inventaire.** 28 suites pour une vingtaine de phonèmes — `/θ ð ʃ tʃ dʒ f w k ŋ kw iː uː aʊ ɔɪ eɪ oʊ ɔː juː aɪ ʒ/`. | **Inventaire.** 2 632 caractères, 2 848 codes de lecture, 1 133 groupes d'homophones ; le plus large, `shi4`, compte 19 membres. |
-| **Couverture.** 28 ligatures, exceptions assumées : `ch` dur (*chrétien*), `gn` en hiatus (*stagner*), `et`/`ez`/`es` contextuels (*jouet*, *chantez*, *les*). | **Couverture.** 28 ligatures ; l'anglais reste irrégulier (`ea` de *read* et *bread*, `ou` de *out* et *you*) : la fonte ne tranche pas. | **Couverture.** HSK 1–6 : 5 000 mots, 5 540 glyphes annotés ; hors liste, seule la lecture par défaut du caractère s'affiche. |
-| **Fichiers.** Trois fontes : Lig-FR (soudée), Lig-FR Pile (empilée), Lig-FR Superposé (transcription API par-dessus). | **Fichiers.** Une fonte : Lig-EN. | **Fichiers.** Deux fontes : Lig-ZH (annotée) et Lig-ZH Plain (sans annotation). |
-| **Démo.** <https://stephanedenis.github.io/lig-fr/> · [tests navigateur](https://stephanedenis.github.io/lig-fr/test.html) | **Démo.** <https://stephanedenis.github.io/lig-en/> · [tests navigateur](https://stephanedenis.github.io/lig-en/test.html) | **Démo.** <https://stephanedenis.github.io/lig-zh/> · [tests navigateur](https://stephanedenis.github.io/lig-zh/test.html) |
-| **Licences.** Code MIT · fonte OFL 1.1, dérivée d'Inter. | **Licences.** Code MIT · fonte OFL 1.1, dérivée d'Inter. | **Licences.** Code MIT · données CC BY-SA 4.0 · fonte OFL 1.1, dérivée de Noto Sans SC. |
-| **État.** Version 0.10 · [doc](https://github.com/stephanedenis/lig-fr/blob/main/README.md) · [phonologie](https://github.com/stephanedenis/lig-fr/blob/main/docs/phonologie.md) | **État.** Version 0.2 · [doc](https://github.com/stephanedenis/lig-en/blob/main/README.md) · [couche historique](https://github.com/stephanedenis/lig-en/blob/main/docs/historical.md) | **État.** Version 0.1.1 · [doc](https://github.com/stephanedenis/lig-zh/blob/main/README.md) · [NOTICE](https://github.com/stephanedenis/lig-zh/blob/main/NOTICE.md) |
+| **Trois fontes, un seul dépôt.** **Fonofonts** réunit les fontes **Lig**. Chacune rend visible le lien entre l'écriture et le son : Lig-FR soude les graphèmes du français, Lig-EN ceux de l'anglais et rouvre ses lettres historiques, Lig-ZH annote chaque caractère chinois de son pinyin, de son ton et de sa lettre d'homophone. Le contrat est le même partout — **la fonte change le rendu, jamais le texte** : on copie, on cherche, on lit comme avant. Chaque langue garde son dépôt ; celui-ci en tient la documentation de base et les épingles des submodules. | **Three fonts, one repository.** **Fonofonts** gathers the **Lig** fonts. Each one makes the link between writing and sound visible: Lig-FR fuses French graphemes, Lig-EN fuses English letter sequences and reopens its historical letters, Lig-ZH annotates every Chinese character with its pinyin, its tone and its homophone letter. The contract is the same everywhere — **the font changes the rendering, never the text**: you copy, you search, you read as before. Each language keeps its own repository; this one holds the shared documentation and the submodule pins. | **三款字体，一个仓库。** **Fonofonts** 汇集 **Lig** 系列字体。它们都让书写与声音的联系变得可见：Lig-FR 合并法语的字母组合，Lig-EN 合并英语的字母组合并重现历史字母，Lig-ZH 为每个汉字标注拼音、声调和同音字母。三者的约定一致——**字体只改变呈现，从不改变文本**：复制、搜索、阅读，一切如常。每种语言保留自己的仓库；本仓库保存共同文档与子模块指针。 |
+| **Lig-FR** — *Un symbole, un son.* Trois fontes : **Lig-FR** (soudée), **Pile** (empilée), **Superposé** (transcription API au-dessus des lettres). 28 graphèmes pour 14 phonèmes : `/f ʃ ɲ k o ɛ e ø u wa ɑ̃ ɛ̃ ɔ̃ œ̃/`. Exceptions assumées : `ch` dur (*chrétien*), `gn` en hiatus (*stagner*), `et`/`ez`/`es` contextuels (*jouet*, *chantez*, *les*). [Site](https://stephanedenis.github.io/lig-fr/) · [tests](https://stephanedenis.github.io/lig-fr/test.html) · [source](https://github.com/stephanedenis/lig-fr) | **Lig-FR** — *One symbol, one sound.* Three fonts: **Lig-FR** (fused), **Pile** (stacked), **Superposé** (IPA transcription above the letters). 28 graphemes for 14 phonemes: `/f ʃ ɲ k o ɛ e ø u wa ɑ̃ ɛ̃ ɔ̃ œ̃/`. Deliberate exceptions: hard `ch` (*chrétien*), `gn` in hiatus (*stagner*), contextual `et`/`ez`/`es` (*jouet*, *chantez*, *les*). [Site](https://stephanedenis.github.io/lig-fr/) · [tests](https://stephanedenis.github.io/lig-fr/test.html) · [source](https://github.com/stephanedenis/lig-fr) | **Lig-FR**——*一个符号，一个音。* 三款字体：**Lig-FR**（连写）、**Pile**（堆叠）、**Superposé**（字母上方标注国际音标）。28 个字母组合对应 14 个音素：`/f ʃ ɲ k o ɛ e ø u wa ɑ̃ ɛ̃ ɔ̃ œ̃/`。有意保留的例外：硬音 `ch`（*chrétien*）、分读的 `gn`（*stagner*）、词尾 `et`/`ez`/`es`（*jouet*、*chantez*、*les*）。[网站](https://stephanedenis.github.io/lig-fr/) · [测试](https://stephanedenis.github.io/lig-fr/test.html) · [源码](https://github.com/stephanedenis/lig-fr) |
+| **Lig-EN** — *One symbol, one sound.* Une fonte : 28 suites fusionnées en un glyphe (`th`, `sh`, `ea`, `igh`, `tion`…). La couche `ss09` rouvre þ, ȝ, ƿ et le s long ſ. La ligature reste orthographique : l'anglais écrit ne se transcrit pas sans reste. [Site](https://stephanedenis.github.io/lig-en/) · [tests](https://stephanedenis.github.io/lig-en/test.html) · [source](https://github.com/stephanedenis/lig-en) | **Lig-EN** — *One symbol, one sound.* One font: 28 sequences fused into a glyph (`th`, `sh`, `ea`, `igh`, `tion`…). Layer `ss09` reopens þ, ȝ, ƿ and long s ſ. The ligature stays orthographic: written English never transcribes without a remainder. [Site](https://stephanedenis.github.io/lig-en/) · [tests](https://stephanedenis.github.io/lig-en/test.html) · [source](https://github.com/stephanedenis/lig-en) | **Lig-EN**——*一个符号，一个音。* 一款字体：28 个字母组合合并为一个字形（`th`、`sh`、`ea`、`igh`、`tion`……）。`ss09` 层重现 þ、ȝ、ƿ 与长 s ſ。连字仍停留在书写层面：英语的书写无法不留残余地转写。[网站](https://stephanedenis.github.io/lig-en/) · [测试](https://stephanedenis.github.io/lig-en/test.html) · [源码](https://github.com/stephanedenis/lig-en) |
+| **Lig-ZH** — *Read Chinese, with its sound.* Deux fontes : **Lig-ZH** et **Plain**. Chaque caractère reçoit sous la ligne de base un code `pinyin + ton + lettre` (是 → `shi4a`). 2 632 caractères, 2 848 codes, 1 133 groupes d'homophones ; 5 000 mots HSK 1–6 et 382 règles de polyphonie. [Site](https://stephanedenis.github.io/lig-zh/) · [tests](https://stephanedenis.github.io/lig-zh/test.html) · [source](https://github.com/stephanedenis/lig-zh) | **Lig-ZH** — *Read Chinese, with its sound.* Two fonts: **Lig-ZH** and **Plain**. Every character carries a `pinyin + tone + letter` code below the baseline (是 → `shi4a`). 2,632 characters, 2,848 codes, 1,133 homophone groups; 5,000 HSK 1–6 words and 382 polyphony rules. [Site](https://stephanedenis.github.io/lig-zh/) · [tests](https://stephanedenis.github.io/lig-zh/test.html) · [source](https://github.com/stephanedenis/lig-zh) | **Lig-ZH**——*读出汉字的声音。* 两款字体：**Lig-ZH** 与 **Plain**。每个汉字在基线下方带一个`拼音 + 声调 + 字母`编码（是 → `shi4a`）。2 632 个汉字、2 848 个编码、1 133 组同音字；5 000 个 HSK 1–6 词语与 382 条多音规则。[网站](https://stephanedenis.github.io/lig-zh/) · [测试](https://stephanedenis.github.io/lig-zh/test.html) · [源码](https://github.com/stephanedenis/lig-zh) |
 
-## L'inventaire complet
-
-Le tableau ci-dessus résume ; [`docs/inventaire.md`](docs/inventaire.md) donne
-les vingt-huit graphèmes du français, les vingt-huit suites de l'anglais, le
-schéma de lecture du chinois et les divergences assumées entre les trois
-fontes.
-
-## Le site
-
-Le site de la famille est à <https://stephanedenis.github.io/fonofonts/>. Il
-renvoie aux trois sites enfants — <https://stephanedenis.github.io/lig-fr/>,
-<https://stephanedenis.github.io/lig-en/>, <https://stephanedenis.github.io/lig-zh/> —
-et chacun d'eux ramène ici par son pied de page. Le site reprend le tableau
-fr | en | zh ci-dessus, avec les mêmes chiffres.
-
-## Cloner
-
-Les trois fontes sont des **submodules** épinglés à un commit précis. Un clone
-récursif suffit :
+## Cloner · Clone · 克隆
 
 ```bash
 git clone --recurse-submodules https://github.com/stephanedenis/fonofonts.git
 ```
 
-Dépôt déjà cloné, ou submodules vides :
+- *fr* — Les trois fontes sont des submodules épinglés à un commit précis. `make status` résume leur état, `make remote` avance les épingles.
+- *en* — The three fonts are submodules pinned to a specific commit. `make status` summarises their state, `make remote` advances the pins.
+- *zh* — 三款字体是固定在特定提交上的子模块。`make status` 显示状态，`make remote` 推进指针。
 
-```bash
-git submodule update --init --recursive
-```
-
-Faire avancer les épingles vers la tête des dépôts amont :
-
-```bash
-git submodule update --remote --merge
-git add lig-fr lig-en lig-zh && git commit -m "Submodules — avance des trois fontes"
-```
-
-`make status` résume l'état des trois submodules, `make init` réaligne leur
-contenu sur les épingles, `make remote` les avance vers la tête de l'amont.
+**Site · site · 网站** — <https://stephanedenis.github.io/fonofonts/>
+**Inventaire · inventory · 清单** — [docs/inventaire.md](docs/inventaire.md)
 
 ## Structure
 
 ```
 fonofonts/
-├── README.md          le tableau fr | en | zh
-├── index.html         le site de la famille (GitHub Pages)
+├── README.md          le tableau trilingue · the trilingual table · 三语表格
+├── index.html         le site de la famille · the family site · 家族站点
 ├── docs/
-│   └── inventaire.md  inventaire phonétique détaillé (fr / en / zh)
+│   └── inventaire.md  inventaire détaillé (fr / en / zh)
 ├── lig-fr/            submodule — 3 fontes, 28 graphèmes
 ├── lig-en/            submodule — 1 fonte, 28 suites + couche historique
 ├── lig-zh/            submodule — 2 fontes, 2 632 caractères annotés
@@ -83,42 +40,8 @@ fonofonts/
 └── LICENSE            MIT (le code de ce dépôt)
 ```
 
-Chaque submodule contient son propre `dist/`, ses démos GitHub Pages, ses tests
-et son `README.md` : la source de vérité reste le dépôt de la langue. Ce dépôt-ci
-n'en retient que le contrat commun.
+## Licences · Licenses · 许可
 
-## Ajouter une langue
-
-Le contrat est le même pour toute nouvelle langue : un dépôt `lig-xx`, une
-fonte qui ne change que le rendu, et une colonne de plus dans le tableau.
-
-```bash
-git submodule add https://github.com/stephanedenis/lig-xx.git lig-xx
-git commit -m "Submodules — lig-xx rejoint la famille"
-```
-
-Reste à remplir sa colonne ici (principe, inventaire, couverture, licences) et
-sa section dans [`docs/inventaire.md`](docs/inventaire.md).
-
-## Parti pris
-
-Deux lectures s'affrontent, et le projet ne tranche pas : certains verront
-l'**hérésie** de toucher aux lettres, souder ce que l'orthographe sépare,
-remplacer des suites par des symboles ; d'autres y verront le **pragmatisme**
-d'un son, un signe, moins d'ambiguïté à la lecture. Les fontes sont libres : si
-la proposition ne convient pas, les fichiers sont là, et les variantes sont les
-bienvenues.
-
-## Contribuer
-
-Les corrections, les graphèmes manquants et les variantes se discutent dans le
-dépôt de la langue concernée — [Lig-FR](https://github.com/stephanedenis/lig-fr/issues),
-[Lig-EN](https://github.com/stephanedenis/lig-en/issues),
-[Lig-ZH](https://github.com/stephanedenis/lig-zh/issues). Ce dépôt ne reçoit
-que la documentation transversale et la mise à jour des épingles.
-
-## Licences
-
-- Le contenu de ce dépôt (README, inventaire) : **MIT** — voir [`LICENSE`](LICENSE).
-- Les fontes : **SIL OFL 1.1**, dans chaque submodule (`OFL.txt`).
-- Les données chinoises HSK : **CC BY-SA 4.0** (voir `lig-zh/NOTICE.md`).
+- *fr* — Le contenu de ce dépôt est sous **MIT**. Les fontes sont sous **SIL OFL 1.1**, les données chinoises HSK sous **CC BY-SA 4.0**.
+- *en* — This repository's content is under **MIT**. The fonts are under **SIL OFL 1.1**, the Chinese HSK data under **CC BY-SA 4.0**.
+- *zh* — 本仓库内容采用 **MIT** 许可。字体采用 **SIL OFL 1.1**，HSK 中文数据采用 **CC BY-SA 4.0**。

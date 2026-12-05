@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fonofonts — une fonte, un son</title>
+  <title>Fonofonts — trois fontes, un son</title>
   <meta name="description" content="Fonofonts réunit les trois fontes phonétiques Lig : Lig-FR (français), Lig-EN (anglais) et Lig-ZH (chinois). Une même idée : la fonte change le rendu, jamais le texte.">
   <meta name="theme-color" content="#f5f1e9">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f3125'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' fill='%23fffdf8' text-anchor='middle'%3Ef%3C/text%3E%3C/svg%3E">
@@ -16,14 +16,13 @@
       --muted: #6d6458;
       --line: #d9d0c1;
       --accent: #8f3125;
-      --accent-soft: #e9d9d3;
       --radius: 16px;
-      --max: 1080px;
+      --max: 1180px;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --cjk: "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--paper);
@@ -38,99 +37,101 @@
 
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 1rem; padding: 1.1rem 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.78rem;
+      flex-wrap: wrap; gap: 0.8rem; padding: 1.1rem 0;
+      border-bottom: 1px solid var(--line); font-size: 0.78rem;
     }
-    .topbar .mark { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 650; letter-spacing: 0.02em; }
+    .mark { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 650; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; }
     .seal {
       display: inline-grid; place-items: center;
       width: 1.7rem; height: 1.7rem; border-radius: 8px;
       background: var(--accent); color: #fffdf8;
       font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; line-height: 1;
     }
-    .topbar nav { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .topbar nav a { color: var(--muted); text-decoration: none; }
-    .topbar nav a:hover { color: var(--ink); }
-
-    .hero { padding: 3.6rem 0 2.4rem; }
-    .eyebrow {
-      margin: 0 0 0.6rem; font-size: 0.72rem; font-weight: 650;
-      letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+    .topbar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    .topbar nav a {
+      color: var(--muted); text-decoration: none;
+      padding: 0.22rem 0.55rem; border-radius: 999px; border: 1px solid transparent;
     }
+    .topbar nav a:hover { color: var(--ink); border-color: var(--line); background: var(--card); }
+    .topbar nav .sep { color: var(--line); padding: 0 0.1rem; }
+
+    .hero { padding: 3.2rem 0 1.8rem; }
     h1 {
       margin: 0; font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.02; letter-spacing: -0.02em;
+      font-size: clamp(2.6rem, 7vw, 4.4rem); line-height: 1.02; letter-spacing: -0.02em;
     }
-    .tagline { margin: 0.9rem 0 0; font-size: clamp(1.15rem, 2.4vw, 1.5rem); color: var(--ink); }
-    .lede { margin: 1.3rem 0 0; max-width: 62ch; font-size: 1rem; color: var(--muted); }
-    .lede strong { color: var(--ink); font-weight: 600; }
-
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; padding: 1rem 0 2.6rem; }
-    .card {
-      display: flex; flex-direction: column; gap: 0.75rem;
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 1.35rem 1.3rem 1.25rem;
-      color: inherit;
-      transition: border-color 0.15s ease;
+    .strap {
+      margin: 0.8rem 0 0; font-size: clamp(0.95rem, 1.8vw, 1.1rem); color: var(--muted);
     }
-    .card:hover { border-color: var(--accent); }
-    .card .lang {
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--accent);
+    .strap .dot { color: var(--line); padding: 0 0.35rem; }
+
+    .tri {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 1.2rem 0 2.6rem;
     }
-    .card .name { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.7rem; line-height: 1.1; }
-    .card .name a { color: inherit; text-decoration: none; }
-    .card .name a:hover { color: var(--accent); }
-    .card .say { font-size: 0.95rem; color: var(--ink); }
-    .card .facts { margin: 0; padding: 0; list-style: none; font-size: 0.82rem; color: var(--muted); }
-    .card .facts li { padding: 0.2rem 0; border-top: 1px dotted var(--line); }
-    .card .facts li:first-child { border-top: 0; }
-    .card .go { margin-top: auto; padding-top: 0.6rem; font-size: 0.82rem; color: var(--muted); }
-    .card .go a { color: var(--accent); font-weight: 650; text-decoration: none; }
-    .card .go a:hover { text-decoration: underline; }
+    .col { padding: 0 1.5rem; border-left: 1px solid var(--line); }
+    .col:first-child { border-left: 0; padding-left: 0; }
+    .col:last-child { padding-right: 0; }
 
-    section.block { padding: 2.2rem 0; border-top: 1px solid var(--line); }
-    h2 {
-      margin: 0 0 1rem; font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.45rem, 3vw, 1.95rem); letter-spacing: -0.01em;
+    .lang {
+      margin: 0 0 0.9rem; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
     }
-    .block p { max-width: 66ch; color: var(--muted); }
-    .block p strong { color: var(--ink); font-weight: 600; }
+    .intro { margin: 0; font-size: 0.95rem; color: var(--ink); }
+    .intro strong { font-weight: 650; }
 
-    .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 0.75rem 0.95rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-    thead th { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-    tbody th { font-weight: 600; white-space: nowrap; color: var(--ink); }
-    td { color: var(--muted); }
-    td code, p code { font-family: var(--mono); font-size: 0.86em; background: var(--paper-deep); padding: 0.1em 0.32em; border-radius: 5px; color: var(--ink); }
-
-    .links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
-    .btn {
-      display: inline-block; padding: 0.55rem 0.9rem; border-radius: 999px;
-      border: 1px solid var(--line); background: var(--card);
-      color: var(--ink); font-size: 0.83rem; font-weight: 600; text-decoration: none;
+    .font { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px dotted var(--line); }
+    .font h2 {
+      margin: 0; font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem; line-height: 1.2; font-weight: 400;
     }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fffdf8; }
-    .btn.primary:hover { background: #7a2a20; color: #fffdf8; }
+    .font h2 a { color: inherit; text-decoration: none; }
+    .font h2 a:hover { color: var(--accent); }
+    .say { margin: 0.15rem 0 0.6rem; font-size: 0.82rem; color: var(--accent); font-style: italic; }
+    .font p { margin: 0 0 0.6rem; font-size: 0.92rem; color: var(--muted); overflow-wrap: break-word; }
+    .font p strong { color: var(--ink); font-weight: 600; }
+    .font code {
+      font-family: var(--mono); font-size: 0.86em;
+      background: var(--paper-deep); padding: 0.05em 0.3em; border-radius: 4px; color: var(--ink);
+    }
+    .links { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.7rem 0 0 !important; font-size: 0.8rem; }
+    .links a { font-weight: 600; text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+    .links .dot { color: var(--line); }
 
-    footer { margin-top: 2rem; border-top: 1px solid var(--line); background: var(--paper-deep); }
+    .col[lang="zh-Hans"] { font-family: var(--cjk); }
+    .col[lang="zh-Hans"] .intro,
+    .col[lang="zh-Hans"] .font p { line-height: 1.85; }
+    .col[lang="zh-Hans"] code { font-family: var(--mono), var(--cjk); }
+
+    section.practical { padding: 2rem 0; border-top: 1px solid var(--line); }
+    h2.section {
+      margin: 0 0 0.9rem; font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 2.6vw, 1.7rem); font-weight: 400;
+    }
+    .practical p { max-width: 70ch; margin: 0 0 0.55rem; font-size: 0.92rem; color: var(--muted); }
+    .practical p strong { color: var(--ink); }
+    pre {
+      margin: 0 0 1rem; padding: 0.9rem 1rem; overflow-x: auto;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      font-family: var(--mono); font-size: 0.82rem; color: var(--ink);
+    }
+
+    footer { border-top: 1px solid var(--line); background: var(--paper-deep); }
     footer .wrap { padding: 1.6rem 1.5rem 2rem; font-size: 0.82rem; color: var(--muted); }
     footer nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.7rem; }
     footer nav a { color: var(--muted); }
     footer nav a:hover { color: var(--ink); }
+    footer p { margin: 0 0 0.35rem; }
+    footer .zh { font-family: var(--cjk); }
 
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 2.6rem; }
-      .topbar { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .card { transition: none; }
+    @media (max-width: 900px) {
+      .tri { grid-template-columns: 1fr; padding-top: 0.6rem; }
+      .col, .col:first-child, .col:last-child {
+        padding: 1.6rem 0 0; border-left: 0; border-top: 1px solid var(--line);
+      }
+      .col:first-child { border-top: 0; padding-top: 0.4rem; }
+      .hero { padding-top: 2.4rem; }
     }
   </style>
 </head>
@@ -142,149 +143,247 @@
         <span class="seal" aria-hidden="true">f</span>
         <span>Fonofonts</span>
       </a>
-      <nav aria-label="Liens">
-        <a href="#fontes">Les fontes</a>
-        <a href="#contrat">Le contrat commun</a>
-        <a href="https://github.com/stephanedenis/fonofonts">Dépôt</a>
+      <nav aria-label="Langues et liens">
+        <a href="#fr" hreflang="fr" lang="fr">fr</a>
+        <a href="#en" hreflang="en" lang="en">en</a>
+        <a href="#zh" hreflang="zh-Hans" lang="zh-Hans">zh</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="https://github.com/stephanedenis/fonofonts">GitHub</a>
         <a href="https://github.com/stephanedenis/fonofonts/blob/main/docs/inventaire.md">Inventaire</a>
       </nav>
     </div>
 
     <header class="hero">
-      <p class="eyebrow">La famille Lig · fr / en / zh</p>
       <h1>Fonofonts</h1>
-      <p class="tagline">Une fonte, un son — trois langues, un seul dépôt.</p>
-      <p class="lede">
-        Trois fontes rendent visible le lien entre l'écriture et le son :
-        <strong>Lig-FR</strong> soude vingt-huit graphèmes français,
-        <strong>Lig-EN</strong> fait de même pour l'anglais et rouvre les lettres
-        historiques, <strong>Lig-ZH</strong> annote chaque caractère chinois de son
-        pinyin, de son ton et de sa lettre d'homophone.
-        Le contrat est le même partout : <strong>la fonte change le rendu, jamais
-        le texte</strong>. On copie, on cherche, on lit comme avant.
+      <p class="strap">
+        <span lang="fr">Trois fontes, un son</span><span class="dot" aria-hidden="true">·</span>
+        <span lang="en">Three fonts, one sound</span><span class="dot" aria-hidden="true">·</span>
+        <span lang="zh-Hans">三款字体，一个声音</span>
       </p>
     </header>
-
-    <section class="grid" id="fontes" aria-label="Les trois fontes">
-
-      <article class="card">
-        <span class="lang">FR — français</span>
-        <h3 class="name"><a href="https://stephanedenis.github.io/lig-fr/">Lig-FR</a></h3>
-        <span class="say">« Un symbole, un son. »</span>
-        <ul class="facts">
-          <li>3 fontes : soudée, Pile, Superposé</li>
-          <li>28 graphèmes → 14 phonèmes</li>
-          <li>API transcrite dans Superposé</li>
-        </ul>
-        <span class="go"><a href="https://stephanedenis.github.io/lig-fr/">Site</a> ·
-          <a href="https://stephanedenis.github.io/lig-fr/test.html">Tests</a> ·
-          <a href="https://github.com/stephanedenis/lig-fr">Source</a></span>
-      </article>
-
-      <article class="card">
-        <span class="lang">EN — English</span>
-        <h3 class="name"><a href="https://stephanedenis.github.io/lig-en/">Lig-EN</a></h3>
-        <span class="say">“One symbol, one sound.”</span>
-        <ul class="facts">
-          <li>1 fonte : Lig-EN</li>
-          <li>28 suites de lettres fusionnées</li>
-          <li>Couche historique : þ ȝ ƿ ſ</li>
-        </ul>
-        <span class="go"><a href="https://stephanedenis.github.io/lig-en/">Site</a> ·
-          <a href="https://stephanedenis.github.io/lig-en/test.html">Tests</a> ·
-          <a href="https://github.com/stephanedenis/lig-en">Source</a></span>
-      </article>
-
-      <article class="card">
-        <span class="lang">ZH — 中文</span>
-        <h3 class="name"><a href="https://stephanedenis.github.io/lig-zh/">Lig-ZH</a></h3>
-        <span class="say">“Read Chinese, with its sound.”</span>
-        <ul class="facts">
-          <li>2 fontes : annotée, Plain</li>
-          <li>2 632 caractères · 2 848 codes</li>
-          <li>HSK 1–6 : 5 000 mots</li>
-        </ul>
-        <span class="go"><a href="https://stephanedenis.github.io/lig-zh/">Site</a> ·
-          <a href="https://stephanedenis.github.io/lig-zh/test.html">Tests</a> ·
-          <a href="https://github.com/stephanedenis/lig-zh">Source</a></span>
-      </article>
-
-    </section>
   </div>
 
-  <section class="block" id="contrat">
+  <div class="wrap">
+    <main class="tri" id="main">
+
+      <section class="col" id="fr" lang="fr" aria-label="En français">
+        <p class="lang">Français</p>
+        <p class="intro">
+          <strong>Trois fontes, un seul dépôt.</strong> <strong>Fonofonts</strong>
+          réunit les fontes <strong>Lig</strong>. Chacune rend visible le lien
+          entre l'écriture et le son : Lig-FR soude les graphèmes du français,
+          Lig-EN ceux de l'anglais et rouvre ses lettres historiques, Lig-ZH
+          annote chaque caractère chinois de son pinyin, de son ton et de sa
+          lettre d'homophone. Le contrat est le même partout — <strong>la fonte
+          change le rendu, jamais le texte</strong> : on copie, on cherche, on
+          lit comme avant.
+        </p>
+
+        <article class="font">
+          <h2><a href="https://stephanedenis.github.io/lig-fr/">Lig-FR</a></h2>
+          <p class="say">Un symbole, un son.</p>
+          <p>
+            Trois fontes : <strong>Lig-FR</strong> (soudée), <strong>Pile</strong>
+            (empilée), <strong>Superposé</strong> (transcription API au-dessus des
+            lettres). 28 graphèmes pour 14 phonèmes :
+            <code>/f ʃ ɲ k o ɛ e ø u wa ɑ̃ ɛ̃ ɔ̃ œ̃/</code>. Exceptions assumées :
+            <code>ch</code> dur (<em>chrétien</em>), <code>gn</code> en hiatus
+            (<em>stagner</em>), <code>et</code>/<code>ez</code>/<code>es</code>
+            contextuels (<em>jouet</em>, <em>chantez</em>, <em>les</em>).
+          </p>
+          <p class="links">
+            <a href="https://stephanedenis.github.io/lig-fr/">Site</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://stephanedenis.github.io/lig-fr/test.html">Tests</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://github.com/stephanedenis/lig-fr">Source</a>
+          </p>
+        </article>
+
+        <article class="font">
+          <h2><a href="https://stephanedenis.github.io/lig-en/">Lig-EN</a></h2>
+          <p class="say">One symbol, one sound.</p>
+          <p>
+            Une fonte : 28 suites fusionnées en un glyphe (<code>th</code>,
+            <code>sh</code>, <code>ea</code>, <code>igh</code>, <code>tion</code>…).
+            La couche <code>ss09</code> rouvre þ, ȝ, ƿ et le s long ſ. La ligature
+            reste orthographique : l'anglais écrit ne se transcrit pas sans reste.
+          </p>
+          <p class="links">
+            <a href="https://stephanedenis.github.io/lig-en/">Site</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://stephanedenis.github.io/lig-en/test.html">Tests</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://github.com/stephanedenis/lig-en">Source</a>
+          </p>
+        </article>
+
+        <article class="font">
+          <h2><a href="https://stephanedenis.github.io/lig-zh/">Lig-ZH</a></h2>
+          <p class="say">Read Chinese, with its sound.</p>
+          <p>
+            Deux fontes : <strong>Lig-ZH</strong> et <strong>Plain</strong>. Chaque
+            caractère reçoit sous la ligne de base un code
+            <code>pinyin + ton + lettre</code> (是 → <code>shi4a</code>).
+            2 632 caractères, 2 848 codes, 1 133 groupes d'homophones ;
+            5 000 mots HSK 1–6 et 382 règles de polyphonie.
+          </p>
+          <p class="links">
+            <a href="https://stephanedenis.github.io/lig-zh/">Site</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://stephanedenis.github.io/lig-zh/test.html">Tests</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://github.com/stephanedenis/lig-zh">Source</a>
+          </p>
+        </article>
+      </section>
+
+      <section class="col" id="en" lang="en" aria-label="In English">
+        <p class="lang">English</p>
+        <p class="intro">
+          <strong>Three fonts, one repository.</strong> <strong>Fonofonts</strong>
+          gathers the <strong>Lig</strong> fonts. Each one makes the link between
+          writing and sound visible: Lig-FR fuses French graphemes, Lig-EN fuses
+          English letter sequences and reopens its historical letters, Lig-ZH
+          annotates every Chinese character with its pinyin, its tone and its
+          homophone letter. The contract is the same everywhere — <strong>the
+          font changes the rendering, never the text</strong>: you copy, you
+          search, you read as before.
+        </p>
+
+        <article class="font">
+          <h2><a href="https://stephanedenis.github.io/lig-fr/" lang="fr">Lig-FR</a></h2>
+          <p class="say">One symbol, one sound.</p>
+          <p>
+            Three fonts: <strong>Lig-FR</strong> (fused), <strong>Pile</strong>
+            (stacked), <strong>Superposé</strong> (IPA transcription above the
+            letters). 28 graphemes for 14 phonemes:
+            <code>/f ʃ ɲ k o ɛ e ø u wa ɑ̃ ɛ̃ ɔ̃ œ̃/</code>. Deliberate exceptions:
+            hard <code>ch</code> (<em>chrétien</em>), <code>gn</code> in hiatus
+            (<em>stagner</em>), contextual <code>et</code>/<code>ez</code>/<code>es</code>
+            (<em>jouet</em>, <em>chantez</em>, <em>les</em>).
+          </p>
+          <p class="links">
+            <a href="https://stephanedenis.github.io/lig-fr/">Site</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://stephanedenis.github.io/lig-fr/test.html">Tests</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://github.com/stephanedenis/lig-fr">Source</a>
+          </p>
+        </article>
+
+        <article class="font">
+          <h2><a href="https://stephanedenis.github.io/lig-en/">Lig-EN</a></h2>
+          <p class="say">One symbol, one sound.</p>
+          <p>
+            One font: 28 sequences fused into a glyph (<code>th</code>,
+            <code>sh</code>, <code>ea</code>, <code>igh</code>, <code>tion</code>…).
+            Layer <code>ss09</code> reopens þ, ȝ, ƿ and long s ſ. The ligature
+            stays orthographic: written English never transcribes without a
+            remainder.
+          </p>
+          <p class="links">
+            <a href="https://stephanedenis.github.io/lig-en/">Site</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://stephanedenis.github.io/lig-en/test.html">Tests</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://github.com/stephanedenis/lig-en">Source</a>
+          </p>
+        </article>
+
+        <article class="font">
+          <h2><a href="https://stephanedenis.github.io/lig-zh/" lang="zh-Hans">Lig-ZH</a></h2>
+          <p class="say">Read Chinese, with its sound.</p>
+          <p>
+            Two fonts: <strong>Lig-ZH</strong> and <strong>Plain</strong>. Every
+            character carries a <code>pinyin + tone + letter</code> code below the
+            baseline (是 → <code>shi4a</code>). 2,632 characters, 2,848 codes,
+            1,133 homophone groups; 5,000 HSK 1–6 words and 382 polyphony rules.
+          </p>
+          <p class="links">
+            <a href="https://stephanedenis.github.io/lig-zh/">Site</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://stephanedenis.github.io/lig-zh/test.html">Tests</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://github.com/stephanedenis/lig-zh">Source</a>
+          </p>
+        </article>
+      </section>
+
+      <section class="col" id="zh" lang="zh-Hans" aria-label="中文">
+        <p class="lang">中文</p>
+        <p class="intro">
+          <strong>三款字体，一个仓库。</strong> <strong>Fonofonts</strong>
+          汇集 <strong>Lig</strong> 系列字体。它们都让书写与声音的联系变得可见：
+          Lig-FR 合并法语的字母组合，Lig-EN 合并英语的字母组合并重现历史字母，
+          Lig-ZH 为每个汉字标注拼音、声调和同音字母。三者的约定一致——<strong>字体只改变呈现，从不改变文本</strong>：复制、搜索、阅读，一切如常。
+        </p>
+
+        <article class="font">
+          <h2><a href="https://stephanedenis.github.io/lig-fr/" lang="fr">Lig-FR</a></h2>
+          <p class="say">一个符号，一个音。</p>
+          <p>
+            三款字体：<strong>Lig-FR</strong>（连写）、<strong>Pile</strong>（堆叠）、<strong>Superposé</strong>（字母上方标注国际音标）。28 个字母组合对应
+            14 个音素：<code>/f ʃ ɲ k o ɛ e ø u wa ɑ̃ ɛ̃ ɔ̃ œ̃/</code>。
+            有意保留的例外：硬音 <code>ch</code>（<em>chrétien</em>）、分读的
+            <code>gn</code>（<em>stagner</em>）、词尾 <code>et</code>/<code>ez</code>/<code>es</code>（<em>jouet</em>、<em>chantez</em>、<em>les</em>）。
+          </p>
+          <p class="links">
+            <a href="https://stephanedenis.github.io/lig-fr/">网站</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://stephanedenis.github.io/lig-fr/test.html">测试</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://github.com/stephanedenis/lig-fr">源码</a>
+          </p>
+        </article>
+
+        <article class="font">
+          <h2><a href="https://stephanedenis.github.io/lig-en/">Lig-EN</a></h2>
+          <p class="say">一个符号，一个音。</p>
+          <p>
+            一款字体：28 个字母组合合并为一个字形（<code>th</code>、
+            <code>sh</code>、<code>ea</code>、<code>igh</code>、<code>tion</code>……）。
+            <code>ss09</code> 层重现 þ、ȝ、ƿ 与长 s ſ。连字仍停留在书写层面：
+            英语的书写无法不留残余地转写。
+          </p>
+          <p class="links">
+            <a href="https://stephanedenis.github.io/lig-en/">网站</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://stephanedenis.github.io/lig-en/test.html">测试</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://github.com/stephanedenis/lig-en">源码</a>
+          </p>
+        </article>
+
+        <article class="font">
+          <h2><a href="https://stephanedenis.github.io/lig-zh/">Lig-ZH</a></h2>
+          <p class="say">读出汉字的声音。</p>
+          <p>
+            两款字体：<strong>Lig-ZH</strong> 与 <strong>Plain</strong>。
+            每个汉字在基线下方带一个<code>拼音 + 声调 + 字母</code>编码（是 → <code>shi4a</code>）。
+            2 632 个汉字、2 848 个编码、1 133 组同音字；5 000 个 HSK 1–6
+            词语与 382 条多音规则。
+          </p>
+          <p class="links">
+            <a href="https://stephanedenis.github.io/lig-zh/">网站</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://stephanedenis.github.io/lig-zh/test.html">测试</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://github.com/stephanedenis/lig-zh">源码</a>
+          </p>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <section class="practical" id="pratique">
     <div class="wrap">
-      <h2>Le contrat commun</h2>
-      <p>
-        Chaque dépôt garde son code, ses fontes et ses tests ; ce site ne retient
-        que ce qu'ils partagent. Trois colonnes, trois langues, une même règle :
-        <strong>le texte ne change pas</strong>.
-      </p>
-
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Critère</th>
-              <th scope="col">fr — Lig-FR</th>
-              <th scope="col">en — Lig-EN</th>
-              <th scope="col">zh — Lig-ZH</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Unité annotée</th>
-              <td>graphème → phonème</td>
-              <td>graphème → phonème</td>
-              <td>caractère → lecture</td>
-            </tr>
-            <tr>
-              <th scope="row">Inventaire</th>
-              <td>28 graphèmes, 14 phonèmes</td>
-              <td>28 suites, une vingtaine de phonèmes</td>
-              <td>2 632 caractères, 2 848 codes, 1 133 groupes d'homophones</td>
-            </tr>
-            <tr>
-              <th scope="row">OpenType</th>
-              <td><code>liga</code>, <code>clig</code>, <code>calt</code></td>
-              <td><code>liga</code>, <code>ss09</code></td>
-              <td><code>liga</code>, <code>calt</code> (382 règles de polyphonie)</td>
-            </tr>
-            <tr>
-              <th scope="row">Couverture</th>
-              <td>28 ligatures, exceptions assumées (<em>ch</em> dur, <em>gn</em> en hiatus)</td>
-              <td>28 ligatures, irrégularités de l'anglais écrit</td>
-              <td>HSK 1–6 ; hors liste, lecture par défaut du caractère</td>
-            </tr>
-            <tr>
-              <th scope="row">Licences</th>
-              <td>code MIT · fonte OFL 1.1 (Inter)</td>
-              <td>code MIT · fonte OFL 1.1 (Inter)</td>
-              <td>code MIT · données CC BY-SA 4.0 · fonte OFL 1.1 (Noto Sans SC)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="links">
-        <a class="btn primary" href="https://github.com/stephanedenis/fonofonts">Le dépôt sur GitHub</a>
-        <a class="btn" href="https://github.com/stephanedenis/fonofonts/blob/main/docs/inventaire.md">L'inventaire détaillé</a>
-        <a class="btn" href="https://github.com/stephanedenis/fonofonts/blob/main/README.md">Le README</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="parti-pris">
-    <div class="wrap">
-      <h2>Un parti pris</h2>
-      <p>
-        Certains verront l'<strong>hérésie</strong> de toucher aux lettres, souder
-        ce que l'orthographe sépare, remplacer des suites par des symboles.
-        D'autres y verront le <strong>pragmatisme</strong> d'un son, un signe,
-        moins d'ambiguïté à la lecture. Les fontes sont libres : si la proposition
-        ne convient pas, les fichiers sont là, et les variantes sont les
-        bienvenues.
-      </p>
+      <h2 class="section">Cloner · Clone · 克隆</h2>
+      <pre><code>git clone --recurse-submodules https://github.com/stephanedenis/fonofonts.git</code></pre>
+      <p lang="fr"><strong>fr</strong> — Les trois fontes sont des submodules épinglés à un commit précis. <code>make status</code> résume leur état, <code>make remote</code> avance les épingles.</p>
+      <p lang="en"><strong>en</strong> — The three fonts are submodules pinned to a specific commit. <code>make status</code> summarises their state, <code>make remote</code> advances the pins.</p>
+      <p lang="zh-Hans" class="zh"><strong>zh</strong> — 三款字体是固定在特定提交上的子模块。<code>make status</code> 显示状态，<code>make remote</code> 推进指针。</p>
     </div>
   </section>
 
@@ -294,13 +393,12 @@
         <a href="https://stephanedenis.github.io/lig-fr/">Lig-FR</a>
         <a href="https://stephanedenis.github.io/lig-en/">Lig-EN</a>
         <a href="https://stephanedenis.github.io/lig-zh/">Lig-ZH</a>
-        <a href="https://github.com/stephanedenis/fonofonts">Dépôt</a>
+        <a href="https://github.com/stephanedenis/fonofonts">GitHub</a>
         <a href="https://github.com/stephanedenis/fonofonts/blob/main/docs/inventaire.md">Inventaire</a>
       </nav>
-      <p>
-        Documentation sous licence MIT. Les fontes sont sous SIL OFL 1.1, les
-        données chinoises HSK sous CC BY-SA 4.0 — voir chaque dépôt.
-      </p>
+      <p lang="fr">Contenu sous licence MIT · fontes SIL OFL 1.1 · données chinoises CC BY-SA 4.0.</p>
+      <p lang="en">Content under MIT · fonts under SIL OFL 1.1 · Chinese data under CC BY-SA 4.0.</p>
+      <p lang="zh-Hans" class="zh">内容采用 MIT 许可 · 字体采用 SIL OFL 1.1 · 中文数据采用 CC BY-SA 4.0。</p>
     </div>
   </footer>
 
