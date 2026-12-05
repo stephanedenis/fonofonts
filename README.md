@@ -25,7 +25,7 @@ Le nom dit le programme : *fono-* (le son) et *fonts* (les fontes).
 | **Fichiers.** Trois fontes : Lig-FR (soudée), Lig-FR Pile (empilée), Lig-FR Superposé (transcription API par-dessus). | **Fichiers.** Une fonte : Lig-EN. | **Fichiers.** Deux fontes : Lig-ZH (annotée) et Lig-ZH Plain (sans annotation). |
 | **Démo.** <https://stephanedenis.github.io/lig-fr/> · [tests navigateur](https://stephanedenis.github.io/lig-fr/test.html) | **Démo.** <https://stephanedenis.github.io/lig-en/> · [tests navigateur](https://stephanedenis.github.io/lig-en/test.html) | **Démo.** <https://stephanedenis.github.io/lig-zh/> · [tests navigateur](https://stephanedenis.github.io/lig-zh/test.html) |
 | **Licences.** Code MIT · fonte OFL 1.1, dérivée d'Inter. | **Licences.** Code MIT · fonte OFL 1.1, dérivée d'Inter. | **Licences.** Code MIT · données CC BY-SA 4.0 · fonte OFL 1.1, dérivée de Noto Sans SC. |
-| **État.** Version 0.10 · [doc](lig-fr/README.md) · [phonologie](lig-fr/docs/phonologie.md) | **État.** Version 0.2 · [doc](lig-en/README.md) · [couche historique](lig-en/docs/historical.md) | **État.** Version 0.1.1 · [doc](lig-zh/README.md) · [NOTICE](lig-zh/NOTICE.md) |
+| **État.** Version 0.10 · [doc](https://github.com/stephanedenis/lig-fr/blob/main/README.md) · [phonologie](https://github.com/stephanedenis/lig-fr/blob/main/docs/phonologie.md) | **État.** Version 0.2 · [doc](https://github.com/stephanedenis/lig-en/blob/main/README.md) · [couche historique](https://github.com/stephanedenis/lig-en/blob/main/docs/historical.md) | **État.** Version 0.1.1 · [doc](https://github.com/stephanedenis/lig-zh/blob/main/README.md) · [NOTICE](https://github.com/stephanedenis/lig-zh/blob/main/NOTICE.md) |
 
 ## L'inventaire complet
 

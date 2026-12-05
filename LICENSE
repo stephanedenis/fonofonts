@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Ce dépôt ne contient que de la documentation et des pointeurs de submodules.
-Les fichiers de police vivent dans lig-fr, lig-en et lig-zh et restent sous
-SIL Open Font License 1.1 (voir OFL.txt dans chaque submodule) ; les données
-chinoises HSK sont sous CC BY-SA 4.0 (voir lig-zh/NOTICE.md).

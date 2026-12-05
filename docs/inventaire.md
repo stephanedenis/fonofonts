@@ -99,7 +99,8 @@ transcrit pas le phonème.
 **Couche historique (`ss09`).** Une seconde fonction rend les lettres que la
 typographie limitée a effacées : thorn **þ** pour `th`, yogh **ȝ** pour `gh`,
 wynn **ƿ** pour `w`, et le s long **ſ** pour un `s` non final. Voir
-[`docs/historical.md`](../lig-en/docs/historical.md) dans le submodule.
+[`docs/historical.md`](https://github.com/stephanedenis/lig-en/blob/main/docs/historical.md)
+dans le dépôt Lig-EN.
 
 ## ZH — Lig-ZH
 
