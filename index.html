@@ -71,21 +71,24 @@
       display: flex; flex-direction: column; gap: 0.75rem;
       background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
       padding: 1.35rem 1.3rem 1.25rem;
-      text-decoration: none; color: inherit;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      color: inherit;
+      transition: border-color 0.15s ease;
     }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card:hover { border-color: var(--accent); }
     .card .lang {
       font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
       text-transform: uppercase; color: var(--accent);
     }
-    .card .name { font-family: Georgia, "Times New Roman", serif; font-size: 1.7rem; line-height: 1.1; }
+    .card .name { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.7rem; line-height: 1.1; }
+    .card .name a { color: inherit; text-decoration: none; }
+    .card .name a:hover { color: var(--accent); }
     .card .say { font-size: 0.95rem; color: var(--ink); }
     .card .facts { margin: 0; padding: 0; list-style: none; font-size: 0.82rem; color: var(--muted); }
     .card .facts li { padding: 0.2rem 0; border-top: 1px dotted var(--line); }
     .card .facts li:first-child { border-top: 0; }
-    .card .go { margin-top: auto; padding-top: 0.6rem; font-size: 0.82rem; font-weight: 650; color: var(--accent); }
-    .card .go span { font-weight: 400; color: var(--muted); }
+    .card .go { margin-top: auto; padding-top: 0.6rem; font-size: 0.82rem; color: var(--muted); }
+    .card .go a { color: var(--accent); font-weight: 650; text-decoration: none; }
+    .card .go a:hover { text-decoration: underline; }
 
     section.block { padding: 2.2rem 0; border-top: 1px solid var(--line); }
     h2 {
@@ -128,7 +131,6 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .card { transition: none; }
-      .card:hover { transform: none; }
     }
   </style>
 </head>
@@ -165,41 +167,47 @@
 
     <section class="grid" id="fontes" aria-label="Les trois fontes">
 
-      <a class="card" href="https://stephanedenis.github.io/lig-fr/">
+      <article class="card">
         <span class="lang">FR — français</span>
-        <span class="name">Lig-FR</span>
+        <h3 class="name"><a href="https://stephanedenis.github.io/lig-fr/">Lig-FR</a></h3>
         <span class="say">« Un symbole, un son. »</span>
         <ul class="facts">
           <li>3 fontes : soudée, Pile, Superposé</li>
           <li>28 graphèmes → 14 phonèmes</li>
           <li>API transcrite dans Superposé</li>
         </ul>
-        <span class="go">Voir le site <span>· tests · source</span></span>
-      </a>
+        <span class="go"><a href="https://stephanedenis.github.io/lig-fr/">Site</a> ·
+          <a href="https://stephanedenis.github.io/lig-fr/test.html">Tests</a> ·
+          <a href="https://github.com/stephanedenis/lig-fr">Source</a></span>
+      </article>
 
-      <a class="card" href="https://stephanedenis.github.io/lig-en/">
+      <article class="card">
         <span class="lang">EN — English</span>
-        <span class="name">Lig-EN</span>
+        <h3 class="name"><a href="https://stephanedenis.github.io/lig-en/">Lig-EN</a></h3>
         <span class="say">“One symbol, one sound.”</span>
         <ul class="facts">
           <li>1 fonte : Lig-EN</li>
           <li>28 suites de lettres fusionnées</li>
           <li>Couche historique : þ ȝ ƿ ſ</li>
         </ul>
-        <span class="go">Voir le site <span>· tests · source</span></span>
-      </a>
+        <span class="go"><a href="https://stephanedenis.github.io/lig-en/">Site</a> ·
+          <a href="https://stephanedenis.github.io/lig-en/test.html">Tests</a> ·
+          <a href="https://github.com/stephanedenis/lig-en">Source</a></span>
+      </article>
 
-      <a class="card" href="https://stephanedenis.github.io/lig-zh/">
+      <article class="card">
         <span class="lang">ZH — 中文</span>
-        <span class="name">Lig-ZH</span>
+        <h3 class="name"><a href="https://stephanedenis.github.io/lig-zh/">Lig-ZH</a></h3>
         <span class="say">“Read Chinese, with its sound.”</span>
         <ul class="facts">
           <li>2 fontes : annotée, Plain</li>
           <li>2 632 caractères · 2 848 codes</li>
           <li>HSK 1–6 : 5 000 mots</li>
         </ul>
-        <span class="go">Voir le site <span>· tests · source</span></span>
-      </a>
+        <span class="go"><a href="https://stephanedenis.github.io/lig-zh/">Site</a> ·
+          <a href="https://stephanedenis.github.io/lig-zh/test.html">Tests</a> ·
+          <a href="https://github.com/stephanedenis/lig-zh">Source</a></span>
+      </article>
 
     </section>
   </div>
