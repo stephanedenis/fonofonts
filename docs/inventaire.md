@@ -135,6 +135,15 @@ défaut**, la plus fréquente du lexique. C'est pourquoi la fonte est une aide,
 pas un oracle : 行 seul vaut *xíng* ; 银行 vaut *háng* parce que le mot est
 connu. Un caractère hors des 2 632 tombe sur la fonte système, sans pinyin.
 
+**Le sens, au-dessus.** Deux familles ajoutent la signification au-dessus du
+caractère, le pinyin restant dessous : **Lig-ZH FR** en français (*être*,
+*marcher*, *argent*) et **Lig-ZH EN** en anglais (*be*, *walk*, *silver*). Le
+sens suit la lecture — 行 seul vaut *marcher*, mais 银行 bascule sur *rang* par
+la même règle `calt` — et vient d'un dictionnaire : un seul sens par lecture,
+le premier de CC-CEDICT pour l'anglais et de CFDICT pour le français, les
+particules et les mauvais choix corrigés à la main (voir
+`lig-zh/data/glosses.tsv`).
+
 ## Divergences assumées
 
 | | FR | EN | ZH |
@@ -144,6 +153,7 @@ connu. Un caractère hors des 2 632 tombe sur la fonte système, sans pinyin.
 | **Rapport au son** | transcription visée (14 phonèmes) | approximation orthographique | lecture lexicale, pinyin et non API |
 | **Le texte change ?** | non | non | non (copie, recherche, lecture identiques) |
 | **Hors couverture** | exceptions listées | irrégularités de l'anglais écrit | caractères hors HSK 1–6 |
+| **Ce que la fonte peut ajouter** | la transcription API (Superposé) | les lettres historiques (`ss09`) | le sens en français ou en anglais (familles FR/EN) |
 
 Le point commun des trois fontes tient en une phrase : **la fonte change le
 rendu, jamais le texte.** C'est ce contrat qui permet de les composer ensemble,
